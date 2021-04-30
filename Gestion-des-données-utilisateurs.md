@@ -1,3 +1,5 @@
+DRAFT (WORK IN PROGRESS)
+
 ## user data in e-mission :
 cf. [e-mission architecture](https://docs.google.com/document/d/1Bc8grBoDX9Co8IjGtyFPuTjURt5jwRGK_xv1IhoVFJ0/edit#heading=h.3jprepco6ycd)   
 On the server the data is stored in a mongodb instances
@@ -13,6 +15,20 @@ in the following collections:
 
 
 ## How to export one user's data
-
+In the e-mission-server code base there is a [bin directory](https://github.com/e-mission/e-mission-server/tree/gis-based-mode-detection/bin) with several useful back-office scripts for managing the application, in particular in the [debug subdirectory](https://github.com/e-mission/e-mission-server/tree/gis-based-mode-detection/bin/debug).   
+The [extract_timeline_for_day_range_and_user.py](https://github.com/e-mission/e-mission-server/blob/gis-based-mode-detection/bin/debug/extract_timeline_for_day_range_and_user.pyhttps://github.com/e-mission/e-mission-server/blob/gis-based-mode-detection/bin/debug/extract_timeline_for_day_range_and_user.py) script generates two files compressed gz files, one with the actual JSON data (timeseries and analysis_timeseries, the other with the pipeline state data for the user identified by its token (email field in the uuids collection) or its uuid.
 
 ## How to import one user's data
+The same data exported from the database can be imported, too, with the [load_multi_timeline_for_range.py](https://github.com/e-mission/e-mission-server/blob/gis-based-mode-detection/bin/debug/load_multi_timeline_for_range.py) script.   
+
+## How to merge two data sets 
+In the tracemob app, the user doesn't have a true "account" with user / password credentials. When he/she first uses the app, a automatically generated token is associated with his/her data. If he/she uninstalls the app, or uses a new phone, a new token will generated when he/she wants to install again the tracemob app. Also, if he/she doesn't use the app for 30 days, the user data will be deleted from the server.   
+So in the tracemob project, it may happen that a beta-tester in la Rochelle asks for merging data collecting from the app with a previous token into the current data.
+Here is the procedure to follow :   
+
+- check that the former data is strictly before the current data for avoiding any complication : i.e. the last timeserie for the former data is before the first timeserie for the current data
+- find the uuids for the former and current tokens
+- only add the former data in the timeseries_analysis collection directly with a mongodb query
+
+`db.getCollection('Stage_timeseries').updateMany({user_id:LUUID("formeruuid")},{$set: {user_id:LUUID("currrentid")}})`
+
