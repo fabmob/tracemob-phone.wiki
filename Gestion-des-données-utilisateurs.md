@@ -33,7 +33,8 @@ Here is the procedure to follow :
 
 - check that the former data is strictly before the current data for avoiding any complication : i.e. the last timeserie for the former data is before the first timeserie for the current data
 - find the uuids for the former and current tokens
-- only add the former data in the timeseries_analysis collection directly with a mongodb query
+- only add the former data in the timeseries_analysis collection directly with a mongodb query (below)
+- finally purge the former token/user data
 
 `db.getCollection('Stage_timeseries').updateMany({user_id:LUUID("formeruuid")},{$set: {user_id:LUUID("currrentid")}})`
 
