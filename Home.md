@@ -9,3 +9,5 @@ Ce dépôt permet de créer des tickets (issues) et d'échanger sur l'applicatio
 Ce wiki comprend quelques éléments de doc technique pas encore intégrés à [la doc du logiciel e-mission](https://github.com/e-mission/e-mission-docs/).
 - gestion des données utilisateurs
 - pipeline de traitement
+
+- récupération des données tracemob d'un utilisateur sur son cozycloud personnel
