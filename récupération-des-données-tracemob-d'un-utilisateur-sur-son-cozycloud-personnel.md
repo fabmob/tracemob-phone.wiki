@@ -5,7 +5,7 @@ Les données de traces recueillies par l'application tracemob et traitées par l
 **Chaque nuit, le cozycloud interroge le serveur tracemob** pour chaque utilisateur qui a connecté ses données tracemob à son compte cozy. Le déroulé est le suivant :
 - Récupération des métadonnées de trips via l'API "datastreams/find_entries/timestamp", sur la key : "analysis/cleaned_trip".
 - Pour chaque date de trip récupéré, on requête les données de l'API "timeline/getTrips/<date>"
-- Enfin, on récupère les données manuelles via l'API "datastreams/find_entries/timestamp", avec key: "manual/purpose_confirm" + "manual/mode_confirm"
+- Enfin, on récupère les données manuelles via l'API "datastreams/find_entries/timestamp", avec key: "manual/purpose_confirm" + "manual/mode_confirm" (attribut json : manual_mode)
 
 **Chaque trip (déplacement) est stocké dans un document JSON**, formalisé via un doctype Cozy GeoJSON : https://github.com/cozy/cozy-doctypes/blob/master/docs/io.cozy.timeseries.md
 
